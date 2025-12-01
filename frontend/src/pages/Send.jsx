@@ -41,7 +41,7 @@ export default function Send(){
         {/* Button */}
         <button 
         onClick={()=>{
-          axios.post("http://localhost:3000/api/v1/account/transfer",{
+          axios.post("https://payment-app-u9a0.onrender.com/api/v1/account/transfer",{
             to:id,
             amount
           },{

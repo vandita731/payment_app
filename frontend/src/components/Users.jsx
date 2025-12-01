@@ -6,7 +6,7 @@ export default function Users(){
     const [filter, setFilter] = useState("");
 
     useEffect(() =>{
-        axios.get("http://localhost:3000/api/v1/user/bulk?filter="+filter)
+        axios.get("https://payment-app-u9a0.onrender.com/api/v1/user/bulk?filter="+filter)
             .then(responce =>{
                 setUsers(responce.data.user)
             })

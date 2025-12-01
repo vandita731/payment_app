@@ -12,7 +12,7 @@ export default function Appbar() {
     useEffect(() => {
         async function fetchUser() {
             const response = await axios.get(
-                "http://localhost:3000/api/v1/user/me",
+                "https://payment-app-u9a0.onrender.com/api/v1/user/me",
                 {
                     headers: {
                         Authorization: "Bearer " + localStorage.getItem("token")

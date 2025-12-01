@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 export default function Dashborad(){
     const [balance , setBalance]=useState()
     useEffect(()=>{
-        axios("http://localhost:3000/api/v1/user/me",{
+        axios("https://payment-app-u9a0.onrender.com/api/v1/user/me",{
         headers: {
             Authorization: "Bearer " + localStorage.getItem("token")
         }
