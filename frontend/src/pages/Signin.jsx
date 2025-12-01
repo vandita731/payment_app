@@ -1,0 +1,36 @@
+import { useState } from "react";
+import Button from "../components/Button";
+import Heading from "../components/Heading"
+import InputBox from "../components/InputBox";
+import SubHeading from "../components/SubHesding";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
+export default function Signin(){
+  const navigate = useNavigate()
+    const [password , setPassword] = useState("")
+    const [email , setEmail] = useState("")
+   return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-400">
+      <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-lg">
+          <Heading title={"Sign In"}></Heading>
+          <SubHeading detail={"Enter your credentials to access your account"}></SubHeading>
+          <InputBox onchange={(e) =>{
+            setEmail(e.target.value)
+          }} title={"Email"} placeholder={"johndeo@example.com"}></InputBox>
+          <InputBox onchange={(e)=>{
+            setPassword(e.target.value)
+          }} title={"Password"} placeholder={""}></InputBox>
+          <Button onclick={async () =>{
+            const responce=await axios.post("http://localhost:3000/api/v1/user/signin",{
+                username:email,
+                password
+            })
+            localStorage.setItem("token",responce.data.token)
+            alert("Login successfully !! welcome back")
+            navigate("/dashboard")
+          }
+          } title={"Sign In"}  detail={"Don't have an account?"}  link={"Sign Up"} to={"/"}></Button>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,25 @@
+import axios from "axios";
+import Appbar from "../components/Appbar";
+import Balance from "../components/Balance";
+import Users from "../components/Users";
+import { useEffect, useState } from "react";
+
+export default function Dashborad(){
+    const [balance , setBalance]=useState()
+    useEffect(()=>{
+        axios("http://localhost:3000/api/v1/user/me",{
+        headers: {
+            Authorization: "Bearer " + localStorage.getItem("token")
+        }
+        }).then((responce)=>{
+            setBalance(responce.data.balance)
+        })
+    })
+    return (
+        <div className="">
+            <Appbar></Appbar>
+            <Balance balance={Math.floor(balance)}></Balance>
+            <Users></Users>
+        </div>
+    )
+}
