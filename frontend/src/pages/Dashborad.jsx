@@ -13,12 +13,12 @@ export default function Dashborad(){
         }
         }).then((responce)=>{
             setBalance(responce.data.balance)
-        })
+        },[])
     })
     return (
         <div className="">
             <Appbar></Appbar>
-            <Balance balance={Math.floor(balance)}></Balance>
+            <Balance balance={balance ? Math.floor(balance) : 0} />
             <Users></Users>
         </div>
     )
